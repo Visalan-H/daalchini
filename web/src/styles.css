@@ -263,6 +263,21 @@ h1 {
   font-size: 0.82rem;
 }
 
+.install {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--offwhite);
+  color: var(--charcoal);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.install:hover {
+  border-color: var(--border-strong);
+}
+
 /* Embedded machine page */
 
 .frame {

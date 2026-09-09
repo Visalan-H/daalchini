@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { FloorList } from "./components/FloorList.tsx";
+import { InstallPrompt } from "./components/InstallPrompt.tsx";
 import { MachineFrame } from "./components/MachineFrame.tsx";
 import { ThemeToggle } from "./components/ThemeToggle.tsx";
 import { MACHINES } from "./machines.ts";
@@ -48,7 +49,7 @@ export function App() {
 
         <FloorList selected={selected} lastUsed={lastUsed} onSelect={select} />
 
-        <p className="foot">Add to your home screen for one tap.</p>
+        <InstallPrompt />
       </div>
 
       {open ? <MachineFrame machine={open} onClose={() => setSelected(null)} /> : null}
