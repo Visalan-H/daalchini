@@ -9,10 +9,7 @@ export function ThemeToggle() {
       type="button"
       className="icon-button"
       data-busy={switching || undefined}
-      onClick={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        toggle({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
-      }}
+      onClick={() => toggle()}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
     >
       {dark ? (

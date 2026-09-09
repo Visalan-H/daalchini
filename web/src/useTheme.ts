@@ -35,60 +35,33 @@ export function useTheme() {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
-  const toggle = useCallback(
-    (origin?: { x: number; y: number }) => {
-      if (switching) return;
+  const toggle = useCallback(() => {
+    if (switching) return;
 
-      const next: Theme = theme === "dark" ? "light" : "dark";
-      const apply = () => {
-        setStored(next);
-        try {
-          localStorage.setItem(KEY, next);
-        } catch {
-          // localStorage unavailable, private browsing for example. Session-only state still works.
-        }
-      };
-
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!document.startViewTransition || !origin || reduceMotion) {
-        apply();
-        return;
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    const apply = () => {
+      setStored(next);
+      try {
+        localStorage.setItem(KEY, next);
+      } catch {
+        // localStorage unavailable, private browsing for example. Session-only state still works.
       }
+    };
 
-      setSwitching(true);
-      const endRadius = Math.hypot(
-        Math.max(origin.x, window.innerWidth - origin.x),
-        Math.max(origin.y, window.innerHeight - origin.y),
-      );
+    // A plain cross-fade: the old and new snapshots fade out and in, driven by
+    // CSS on the ::view-transition pseudo-elements. Nothing to animate here.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduceMotion) {
+      apply();
+      return;
+    }
 
-      const transition = document.startViewTransition(() => flushSync(apply));
-
-      transition.ready
-        .then(() => {
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${origin.x}px ${origin.y}px)`,
-                `circle(${endRadius}px at ${origin.x}px ${origin.y}px)`,
-              ],
-            },
-            {
-              duration: 500,
-              easing: "ease-in-out",
-              pseudoElement: "::view-transition-new(root)",
-            },
-          );
-        })
-        .catch(() => {
-          // Setup failed or the transition was superseded, the theme already applied.
-        });
-
-      transition.finished.finally(() => {
-        setSwitching(false);
-      });
-    },
-    [theme, switching],
-  );
+    setSwitching(true);
+    const transition = document.startViewTransition(() => flushSync(apply));
+    transition.finished.finally(() => {
+      setSwitching(false);
+    });
+  }, [theme, switching]);
 
   return { theme, toggle, switching };
 }

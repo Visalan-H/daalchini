@@ -63,17 +63,31 @@
   color-scheme: dark;
 }
 
-/* The circular reveal is driven from JS, so kill the default cross-fade. */
+/* Switching theme cross-fades: the old snapshot fades out while the new one
+   fades in over it. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: none;
+  animation-duration: 320ms;
+  animation-timing-function: ease-in-out;
   mix-blend-mode: normal;
 }
 ::view-transition-old(root) {
   z-index: 1;
+  animation-name: theme-fade-out;
 }
 ::view-transition-new(root) {
   z-index: 2;
+  animation-name: theme-fade-in;
+}
+@keyframes theme-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes theme-fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 * {
