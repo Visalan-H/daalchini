@@ -37,18 +37,18 @@ export function App() {
     <div className={`app${open ? " split" : ""}`}>
       <div className="panel">
         <header className="top">
-          <span className="wordmark">Daalchini</span>
+          <span className="wordmark">Munch</span>
           <ThemeToggle />
         </header>
 
         <div className="intro">
           <h1>Which floor has food?</h1>
-          <p>Four vending machines, four floors, one page. Pick a floor to see what is in it.</p>
+          <p>Pick a floor to see what's in stock.</p>
         </div>
 
         <FloorList selected={selected} lastUsed={lastUsed} onSelect={select} />
 
-        <p className="foot">Add this to your home screen and skip the sticker.</p>
+        <p className="foot">Add to your home screen for one tap.</p>
       </div>
 
       {open ? <MachineFrame machine={open} onClose={() => setSelected(null)} /> : null}

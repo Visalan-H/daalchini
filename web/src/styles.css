@@ -197,8 +197,7 @@ h1 {
   overflow: hidden;
 }
 
-.floors > li + li .row:first-child,
-.floors > li + li .row.empty:first-child {
+.floors > li + li .row:first-child {
   border-top: 1px solid var(--border);
 }
 
@@ -226,11 +225,6 @@ h1 {
   background: var(--free-tint);
 }
 
-.row.empty {
-  cursor: default;
-  color: var(--muted);
-}
-
 .badge {
   flex: none;
   display: grid;
@@ -246,21 +240,9 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-.badge.hollow {
-  background: transparent;
-  border: 1px dashed var(--border-strong);
-  color: var(--muted);
-  font-weight: 500;
-}
-
 .row-label {
   font-weight: 600;
   font-size: 0.95rem;
-}
-
-.row.empty .row-label {
-  font-weight: 400;
-  font-size: 0.9rem;
 }
 
 .row-meta {
