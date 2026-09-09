@@ -17,6 +17,11 @@ export const MACHINES: Machine[] = [
   { machineId: 6943, floor: "2F", label: "Second floor", storey: 2 },
   { machineId: 6942, floor: "1F", label: "First floor", storey: 1 },
   { machineId: 6941, floor: "GF", label: "Ground floor", storey: 0 },
+  // Hostel building, ground floor. Two machines side by side. These live in a
+  // different building from the floors above, so the flat list mixes buildings
+  // for now. Group by building if this grows.
+  { machineId: 7198, floor: "GF1", label: "Hostel ground floor 1", storey: 0 },
+  { machineId: 7199, floor: "GF2", label: "Hostel ground floor 2", storey: 0 },
 ];
 
 /** Highest floor first, the way the building is stacked. */
