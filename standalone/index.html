@@ -1,0 +1,312 @@
+<title>Daalchini Floor Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+
+<style>
+  :root {
+    --ground: #eae9e2;
+    --surface: #f6f5f0;
+    --surface-2: #e2e1d8;
+    --ink: #1a1c17;
+    --muted: #6a6d60;
+    --line: #cfcec3;
+    --accent: #b3800a;
+    --accent-ink: #7a5605;
+    --accent-wash: #f0e3c2;
+    --shaft: #d5d4c8;
+    --radius: 10px;
+    --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+    --body: "Public Sans", system-ui, sans-serif;
+    --mono: "DM Mono", ui-monospace, "Consolas", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #14160f;
+      --surface: #1c1f16;
+      --surface-2: #262a1e;
+      --ink: #e9e8dd;
+      --muted: #9a9c8c;
+      --line: #33372a;
+      --accent: #e0ac2b;
+      --accent-ink: #f0c862;
+      --accent-wash: #3a2f10;
+      --shaft: #2e3225;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #14160f;
+    --surface: #1c1f16;
+    --surface-2: #262a1e;
+    --ink: #e9e8dd;
+    --muted: #9a9c8c;
+    --line: #33372a;
+    --accent: #e0ac2b;
+    --accent-ink: #f0c862;
+    --accent-wash: #3a2f10;
+    --shaft: #2e3225;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2rem, 8vw, 2.9rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 30rem;
+  }
+
+  /* the stack reads like the building: top floor at the top */
+  .stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .stack::before {
+    content: "";
+    position: absolute;
+    left: 1.65rem;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    width: 2px;
+    background: var(--shaft);
+    border-radius: 2px;
+  }
+
+  .floor {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.3rem 1fr auto;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 1rem 0.85rem 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+
+  a.floor:hover,
+  a.floor:focus-visible {
+    border-color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  a.floor:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .marker {
+    justify-self: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-wash);
+    border: 1px solid var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+  }
+
+  .name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .meta {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .go {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent-ink);
+    white-space: nowrap;
+  }
+
+  .last {
+    display: inline-block;
+    margin-left: 0.45rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: var(--accent-wash);
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    vertical-align: 1px;
+  }
+
+  /* 3F genuinely has no machine, so the shaft passes through a gap */
+  .gap {
+    display: grid;
+    grid-template-columns: 3.3rem 1fr;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.4rem 1rem 0.4rem 0;
+  }
+
+  .gap .marker {
+    background: transparent;
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    font-weight: 600;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.8rem;
+  }
+
+  .gap span {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+    color: var(--muted);
+    font-size: 0.83rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  footer code {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Daalchini &middot; live stock</div>
+    <h1>Which floor has food?</h1>
+    <p class="sub">Every vending machine in the building, in one place. Tap a floor to open its live inventory. Stock comes straight from Daalchini, so it is as fresh as their page.</p>
+  </header>
+
+  <div class="stack" id="stack">
+    <a class="floor" href="https://webapp.daalchini.co.in/items?machineId=6940&value=null&showItems=true" target="_blank" rel="noopener" data-floor="4F">
+      <span class="marker">4F</span>
+      <span>
+        <span class="name">Fourth floor<span class="last" hidden>last used</span></span><br>
+        <span class="meta">machine 6940</span>
+      </span>
+      <span class="go">stock &rarr;</span>
+    </a>
+
+    <div class="gap">
+      <span class="marker">3F</span>
+      <span>No machine on this floor</span>
+    </div>
+
+    <a class="floor" href="https://webapp.daalchini.co.in/items?machineId=6943&value=null&showItems=true" target="_blank" rel="noopener" data-floor="2F">
+      <span class="marker">2F</span>
+      <span>
+        <span class="name">Second floor<span class="last" hidden>last used</span></span><br>
+        <span class="meta">machine 6943</span>
+      </span>
+      <span class="go">stock &rarr;</span>
+    </a>
+
+    <a class="floor" href="https://webapp.daalchini.co.in/items?machineId=6942&value=null&showItems=true" target="_blank" rel="noopener" data-floor="1F">
+      <span class="marker">1F</span>
+      <span>
+        <span class="name">First floor<span class="last" hidden>last used</span></span><br>
+        <span class="meta">machine 6942</span>
+      </span>
+      <span class="go">stock &rarr;</span>
+    </a>
+
+    <a class="floor" href="https://webapp.daalchini.co.in/items?machineId=6941&value=null&showItems=true" target="_blank" rel="noopener" data-floor="GF">
+      <span class="marker">GF</span>
+      <span>
+        <span class="name">Ground floor<span class="last" hidden>last used</span></span><br>
+        <span class="meta">machine 6941</span>
+      </span>
+      <span class="go">stock &rarr;</span>
+    </a>
+  </div>
+
+  <footer>
+    <div>Add this page to your home screen and skip the QR sticker.</div>
+    <div>Machine IDs come from the QR links, e.g. <code>machineId=6941</code>.</div>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var KEY = "daalchini:lastFloor";
+    var last = null;
+    try { last = localStorage.getItem(KEY); } catch (e) { last = null; }
+
+    var links = document.querySelectorAll("a.floor");
+    for (var i = 0; i < links.length; i++) {
+      (function (link) {
+        if (last && link.dataset.floor === last) {
+          link.querySelector(".last").hidden = false;
+        }
+        link.addEventListener("click", function () {
+          try { localStorage.setItem(KEY, link.dataset.floor); } catch (e) {}
+        });
+      })(links[i]);
+    }
+  })();
+</script>

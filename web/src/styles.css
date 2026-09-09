@@ -1,0 +1,357 @@
+/* Palette, radii and type taken from idlee.visalan.me so the two feel like
+   siblings. Variable names match that project on purpose. */
+
+:root {
+  --cream: #f7f4ed;
+  --charcoal: #1c1c1c;
+  --offwhite: #fcfbf8;
+  --muted: #5f5f5d;
+  --border: #eceae4;
+  --border-strong: rgba(28, 28, 28, 0.4);
+  --tint-3: rgba(28, 28, 28, 0.03);
+  --tint-4: rgba(28, 28, 28, 0.04);
+  --tint-8: rgba(28, 28, 28, 0.08);
+  --free: #4f7d5c;
+  --free-tint: rgba(79, 125, 92, 0.1);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-card: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --inset-shadow: rgba(255, 255, 255, 0.2) 0 0.5px 0 0 inset, rgba(0, 0, 0, 0.2) 0 0 0 0.5px inset,
+    rgba(0, 0, 0, 0.05) 0 1px 2px 0;
+  --focus-shadow: rgba(0, 0, 0, 0.16) 0 0 0 3px;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cream: #1a1a17;
+    --charcoal: #f3f1ea;
+    --offwhite: #161614;
+    --muted: #9b9994;
+    --border: #2b2b27;
+    --border-strong: rgba(255, 255, 255, 0.35);
+    --tint-3: rgba(255, 255, 255, 0.04);
+    --tint-4: rgba(255, 255, 255, 0.05);
+    --tint-8: rgba(255, 255, 255, 0.09);
+    --free: #6fae7e;
+    --free-tint: rgba(111, 174, 126, 0.16);
+    --inset-shadow: rgba(0, 0, 0, 0.15) 0 0.5px 0 0 inset, rgba(0, 0, 0, 0.25) 0 0 0 0.5px inset,
+      rgba(0, 0, 0, 0.08) 0 1px 2px 0;
+    --focus-shadow: rgba(255, 255, 255, 0.28) 0 0 0 3px;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --cream: #1a1a17;
+  --charcoal: #f3f1ea;
+  --offwhite: #161614;
+  --muted: #9b9994;
+  --border: #2b2b27;
+  --border-strong: rgba(255, 255, 255, 0.35);
+  --tint-3: rgba(255, 255, 255, 0.04);
+  --tint-4: rgba(255, 255, 255, 0.05);
+  --tint-8: rgba(255, 255, 255, 0.09);
+  --free: #6fae7e;
+  --free-tint: rgba(111, 174, 126, 0.16);
+  --inset-shadow: rgba(0, 0, 0, 0.15) 0 0.5px 0 0 inset, rgba(0, 0, 0, 0.25) 0 0 0 0.5px inset,
+    rgba(0, 0, 0, 0.08) 0 1px 2px 0;
+  --focus-shadow: rgba(255, 255, 255, 0.28) 0 0 0 3px;
+  color-scheme: dark;
+}
+
+/* The circular reveal is driven from JS, so kill the default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
+
+[data-busy] {
+  pointer-events: none;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-shadow);
+}
+
+.app {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.panel {
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wordmark {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.05rem;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--offwhite);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  color: var(--charcoal);
+  border-color: var(--border-strong);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* Floor list. One bordered card, hairline dividers, top floor first. */
+
+.floors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--offwhite);
+  overflow: hidden;
+}
+
+.floors > li + li .row:first-child,
+.floors > li + li .row.empty:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.floors .row + .row {
+  border-top: 1px solid var(--border);
+}
+
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0.9rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--tint-3);
+}
+
+.row.on {
+  background: var(--free-tint);
+}
+
+.row.empty {
+  cursor: default;
+  color: var(--muted);
+}
+
+.badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 2.1rem;
+  height: 1.7rem;
+  padding: 0 0.4rem;
+  border-radius: var(--radius-md);
+  background: var(--free-tint);
+  color: var(--free);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge.hollow {
+  background: transparent;
+  border: 1px dashed var(--border-strong);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.row-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.row.empty .row-label {
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.row-meta {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chev {
+  flex: none;
+  color: var(--muted);
+}
+
+.foot {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Embedded machine page */
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100dvh;
+  background: var(--offwhite);
+}
+
+.frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.frame-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-right: auto;
+}
+
+.frame-bar a {
+  color: var(--free);
+  font-size: 0.85rem;
+  text-decoration: none;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--radius-md);
+}
+
+.frame-bar a:hover {
+  background: var(--free-tint);
+}
+
+.frame-note {
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  background: var(--tint-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.frame iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+/* On a phone the frame takes the screen. On a wide screen it sits beside the
+   list, so the floors stay reachable. */
+@media (max-width: 899px) {
+  .app.split .panel {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .app.split {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  }
+
+  .app.split .panel {
+    margin: 0;
+    max-height: 100dvh;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+.tag {
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--tint-8);
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
