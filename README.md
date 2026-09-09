@@ -25,6 +25,14 @@ bun run dev
 Vite listens on the LAN, so the address it prints under Network opens on a phone
 on the same wifi.
 
+## Deploying
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FVisalan-H%2Fdaalchini)
+
+The button imports the repo and deploys it. `vercel.json` already points the
+build at the `web` workspace (`bun run build` → `web/dist`), so there is nothing
+to configure. It serves over HTTPS, which the embedded machine page needs.
+
 ## Floors
 
 Daalchini names these machines "Vm 1" through "Vm 4", which says nothing about
@@ -46,4 +54,4 @@ To add a machine, scan its QR, copy `machineId` out of the URL, add a row to
 
 Colours, radii and type come from [idlee.visalan.me](https://idlee.visalan.me),
 so the two sit next to each other without clashing. The toggle in the corner
-does the circular reveal from visalan.me.
+cross-fades between light and dark.
