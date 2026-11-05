@@ -34,8 +34,8 @@ where they are. The mapping in `web/src/machines.ts` is the only record of it.
 | --- | --- |
 | 6941 | GF |
 | 6942 | 1F |
-| 6943 | 2F |
-| 6940 | 4F |
+| 6940 | 2F |
+| 6943 | 4F |
 
 3F has no machine. The list shows that as its own row rather than skipping it.
 

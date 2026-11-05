@@ -13,8 +13,8 @@ export interface Machine {
  * To add one, scan its QR and copy machineId out of the URL.
  */
 export const MACHINES: Machine[] = [
-  { machineId: 6940, floor: "4F", label: "Fourth floor", storey: 4 },
-  { machineId: 6943, floor: "2F", label: "Second floor", storey: 2 },
+  { machineId: 6943, floor: "4F", label: "Fourth floor", storey: 4 },
+  { machineId: 6940, floor: "2F", label: "Second floor", storey: 2 },
   { machineId: 6942, floor: "1F", label: "First floor", storey: 1 },
   { machineId: 6941, floor: "GF", label: "Ground floor", storey: 0 },
   // Hostel building, ground floor. Two machines side by side. These live in a
